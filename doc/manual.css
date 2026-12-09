@@ -1,0 +1,170 @@
+/* GEMUX CPC · Manual de usuario 1.0.0 */
+
+:root {
+  --acento: #1f4e79;
+  --acento-claro: #dce6f0;
+  --texto: #262626;
+  --texto-suave: #5f5f66;
+  --fondo: #ffffff;
+  --fondo-alt: #f4f7fa;
+  --linea: #d0d4da;
+  --codigo-fondo: #f2f2f2;
+  --ancho-indice: 15rem;
+  font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --acento: #7fb0e0;
+    --acento-claro: #24364a;
+    --texto: #e6e6e8;
+    --texto-suave: #a0a0a8;
+    --fondo: #1c1c20;
+    --fondo-alt: #24242a;
+    --linea: #3a3a42;
+    --codigo-fondo: #2e2e33;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: auto; scroll-padding-top: 1rem; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Portada */
+.portada {
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+  border-bottom: 1px solid var(--linea);
+}
+.portada .logo { width: min(26rem, 90%); height: auto; }
+.portada .subtitulo { font-size: 1.5rem; margin: 1.2rem 0 0.2rem; }
+.portada .version { color: var(--texto-suave); margin: 0; }
+
+/* Disposición: índice lateral + contenido */
+.disposicion {
+  display: grid;
+  grid-template-columns: var(--ancho-indice) minmax(0, 1fr);
+  gap: 3rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.indice {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+.indice h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  margin: 0 0 0.6rem;
+}
+.indice ul { list-style: none; margin: 0; padding: 0; }
+.indice > ul > li { margin-bottom: 0.5rem; }
+.indice > ul > li > a { font-weight: bold; }
+.indice ul ul { margin: 0.2rem 0 0 0.8rem; }
+.indice a {
+  color: var(--texto);
+  text-decoration: none;
+  display: block;
+  padding: 0.1rem 0;
+}
+.indice a:hover { color: var(--acento); }
+
+main { max-width: 50rem; }
+
+/* Títulos */
+h1, h2, h3 { color: var(--acento); line-height: 1.25; }
+main h1 {
+  font-size: 1.9rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--acento);
+}
+main section + section h1 { margin-top: 3rem; }
+main h2 { font-size: 1.3rem; margin: 2rem 0 0.4rem; }
+main h3 { font-size: 1.05rem; color: var(--texto); margin: 1.4rem 0 0.3rem; }
+
+p { margin: 0 0 0.8rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.35rem; }
+li::marker { color: var(--acento); font-weight: bold; }
+
+code {
+  font-family: "Liberation Mono", Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--codigo-fondo);
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+
+/* Tablas */
+.tabla { overflow-x: auto; margin: 0.5rem 0 1.2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+thead th {
+  background: var(--acento);
+  color: #fff;
+  text-align: left;
+  font-size: 0.82rem;
+  padding: 0.45rem 0.7rem;
+}
+@media (prefers-color-scheme: dark) { thead th { color: #1c1c20; } }
+tbody th, tbody td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--linea);
+}
+tbody th { white-space: nowrap; }
+tbody tr:hover { background: var(--fondo-alt); }
+tr.sub th { padding-left: 1.5rem; color: var(--texto-suave); }
+
+col.c-op { width: 13rem; }
+col.c-tec { width: 7rem; }
+td.teclas { white-space: nowrap; font-family: "Liberation Mono", Consolas, monospace; }
+
+.pie {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+/* Pantallas estrechas: índice arriba */
+@media (max-width: 52rem) {
+  .disposicion { grid-template-columns: 1fr; gap: 1.5rem; }
+  .indice { position: static; max-height: none; }
+  .indice ul ul { columns: 2; column-gap: 1rem; }
+  table { font-size: 0.86rem; }
+  thead th, tbody th, tbody td { padding: 0.45rem 0.45rem; }
+  tbody th { white-space: normal; }
+  col.c-op { width: 7.5rem; }
+  col.c-tec { width: 3.8rem; }
+  tr.sub th { padding-left: 0.9rem; }
+}
+
+/* Impresión */
+@media print {
+  .indice { display: none; }
+  .disposicion { display: block; padding: 0; }
+  .portada { border: none; padding-top: 30vh; page-break-after: always; }
+  main section { page-break-before: always; }
+  tr { page-break-inside: avoid; }
+  h1, h2, h3 { page-break-after: avoid; }
+  .pie { display: none; }
+}
