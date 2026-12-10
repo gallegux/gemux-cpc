@@ -122,7 +122,7 @@ thead th {
   font-size: 0.82rem;
   padding: 0.45rem 0.7rem;
 }
-@media (prefers-color-scheme: dark) { thead th { color: #1c1c20; } }
+@media (prefers-color-scheme: dark) { thead th { color: #1c1c20; } table.estructura thead th { color: var(--texto-suave); } }
 tbody th, tbody td {
   text-align: left;
   vertical-align: top;
@@ -134,8 +134,29 @@ tbody tr:hover { background: var(--fondo-alt); }
 tr.sub th { padding-left: 1.5rem; color: var(--texto-suave); }
 
 col.c-op { width: 13rem; }
-col.c-tec { width: 7rem; }
-td.teclas { white-space: nowrap; font-family: "Liberation Mono", Consolas, monospace; }
+
+/* Estructura del menú y teclas: una sola columna, sin fondos */
+table.estructura { max-width: 34rem; font-size: 0.92rem; }
+table.estructura thead th {
+  background: none;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-bottom: 2px solid var(--acento);
+}
+table.estructura tbody th,
+table.estructura tbody td { padding: 0.2rem 0.6rem; border-bottom: none; }
+table.estructura tr.menu-principal th,
+table.estructura tr.menu-principal td { padding-top: 0.9rem; font-weight: bold; color: var(--acento); }
+table.estructura tr.menu-principal:first-child th,
+table.estructura tr.menu-principal:first-child td { padding-top: 0.5rem; }
+table.estructura tr.opcion td:first-child { padding-left: 1.8rem; }
+table.estructura tr.subopcion td:first-child { padding-left: 3rem; color: var(--texto-suave); }
+table.estructura tr.subopcion td:first-child::before { content: "› "; }
+table.estructura tbody tr:not(.menu-principal) td { border-bottom: 1px dotted var(--linea); }
+.teclas { width: 8rem; white-space: nowrap; font-family: "Liberation Mono", Consolas, monospace; }
 
 .pie {
   text-align: center;
@@ -154,7 +175,6 @@ td.teclas { white-space: nowrap; font-family: "Liberation Mono", Consolas, monos
   thead th, tbody th, tbody td { padding: 0.45rem 0.45rem; }
   tbody th { white-space: normal; }
   col.c-op { width: 7.5rem; }
-  col.c-tec { width: 3.8rem; }
   tr.sub th { padding-left: 0.9rem; }
 }
 
