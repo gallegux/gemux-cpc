@@ -31,9 +31,10 @@ img{max-width:100%;display:block}
 
 /* ---------- Cabecera ---------- */
 header{position:sticky;top:0;z-index:10;background:rgba(0,0,50,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--borde)}
-header .envoltura{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+header .envoltura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-top:8px;padding-bottom:8px}
 header .logo img{height:38px;width:auto}
 nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav[aria-label]:not(.idiomas){flex:1;justify-content:center}
 nav a{font:17px var(--pixel);text-decoration:none;padding:8px 10px;border-radius:6px;color:var(--tenue)}
 nav a:hover,nav a:focus-visible{color:var(--texto);background:var(--panel)}
 
@@ -154,3 +155,11 @@ dialog p{text-align:center;color:#ddd;margin:10px 0 0;font:20px var(--crt)}
   footer .envoltura{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.captura img{transition:none}}
+
+/* Banderas de idioma (arriba a la derecha) */
+.idiomas{display:flex;gap:6px;align-items:center;flex:none}
+.bandera{display:block;line-height:0;padding:2px;filter:brightness(.75);transition:filter .15s}
+.bandera svg{width:28px;height:21px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+.bandera:hover,.bandera:focus-visible{filter:none}
+.bandera.actual{filter:none}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

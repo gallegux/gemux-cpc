@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEMUX CPC · Amstrad-CPC-Emulator</title>
+<meta name="description" content="GEMUX CPC: kostenloser Emulator (Freeware) für Amstrad CPC 464, 664 und 6128 für Windows und Linux, mit Debugger.">
+<meta property="og:title" content="GEMUX CPC · Amstrad-CPC-Emulator">
+<meta property="og:description" content="Amstrad-CPC-Emulator für Windows und Linux, mit Debugger.">
+<meta property="og:url" content="https://gallegux.github.io/gemux-cpc/">
+<meta property="og:image" content="https://gallegux.github.io/gemux-cpc/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gallegux.github.io/gemux-cpc/share.png">
+<link rel="alternate" hreflang="es" href="https://gallegux.github.io/gemux-cpc/index_es.html">
+<link rel="alternate" hreflang="en" href="https://gallegux.github.io/gemux-cpc/index_en.html">
+<link rel="alternate" hreflang="fr" href="https://gallegux.github.io/gemux-cpc/index_fr.html">
+<link rel="alternate" hreflang="de" href="https://gallegux.github.io/gemux-cpc/index_de.html">
+<link rel="alternate" hreflang="x-default" href="https://gallegux.github.io/gemux-cpc/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script>
+  /* Fotos de modelos que faltan: se sustituyen por el ordenador genérico */
+  function sinFoto(img){
+    img.outerHTML = '<svg viewBox="0 0 48 32" role="img" aria-label="Foto folgt"><use href="#ordenador"/></svg>';
+  }
+</script>
+</head>
+<body>
+
+<!-- Ordenador genérico en pixel art: se ve mientras no haya foto del modelo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ordenador" viewBox="0 0 48 32">
+    <rect x="12" y="0" width="24" height="17" fill="#55555c"/>
+    <rect x="14" y="2" width="20" height="13" fill="#000080"/>
+    <rect x="16" y="4" width="8" height="1" fill="#ffff00"/>
+    <rect x="16" y="6" width="5" height="1" fill="#ffff00"/>
+    <rect x="16" y="8" width="2" height="2" fill="#ffff00"/>
+    <rect x="21" y="17" width="6" height="2" fill="#44444a"/>
+    <rect x="2" y="20" width="44" height="10" fill="#3a3a40"/>
+    <rect x="2" y="30" width="44" height="2" fill="#26262a"/>
+    <g fill="#77777f">
+      <rect x="4" y="22" width="3" height="2"/><rect x="8" y="22" width="3" height="2"/><rect x="12" y="22" width="3" height="2"/><rect x="16" y="22" width="3" height="2"/><rect x="20" y="22" width="3" height="2"/><rect x="24" y="22" width="3" height="2"/><rect x="28" y="22" width="3" height="2"/><rect x="32" y="22" width="3" height="2"/>
+      <rect x="5" y="25" width="3" height="2"/><rect x="9" y="25" width="3" height="2"/><rect x="13" y="25" width="3" height="2"/><rect x="17" y="25" width="3" height="2"/><rect x="21" y="25" width="3" height="2"/><rect x="25" y="25" width="3" height="2"/><rect x="29" y="25" width="3" height="2"/>
+      <rect x="10" y="28" width="16" height="1"/>
+    </g>
+    <rect x="37" y="22" width="7" height="7" fill="#e8262b"/>
+    <rect x="38" y="23" width="5" height="5" fill="#1fc548"/>
+    <rect x="39" y="24" width="3" height="3" fill="#2a6cf0"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="envoltura">
+    <a class="logo" href="#" aria-label="GEMUX CPC, Startseite"><img src="img/logo.svg" alt="GEMUX CPC" width="151" height="38"></a>
+    <nav aria-label="Abschnitte">
+      <a href="#caracteristicas">Funktionen</a>
+      <a href="#modelos">Modelle</a>
+      <a href="#capturas">Screenshots</a>
+      <a href="#descargas">Downloads</a>
+      <a href="manual.html">Handbuch</a>
+      <a href="#proximamente">Demnächst</a>
+    </nav>
+    <nav class="idiomas" aria-label="Sprache">
+      <a class="bandera" href="index_es.html" hreflang="es" lang="es" title="Español"><svg viewBox="0 0 16 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#c60b1e" d="M0 0h16v1h-16zM0 1h16v1h-16zM0 2h16v1h-16zM0 9h16v1h-16zM0 10h16v1h-16zM0 11h16v1h-16z"/><path fill="#ffc400" d="M0 3h16v1h-16zM0 4h16v1h-16zM0 5h16v1h-16zM0 6h16v1h-16zM0 7h16v1h-16zM0 8h16v1h-16z"/></svg><span class="oculto">Español</span></a>
+      <a class="bandera" href="index_en.html" hreflang="en" lang="en" title="English"><svg viewBox="0 0 16 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#c8102e" d="M0 0h1v1h-1zM7 0h2v1h-2zM15 0h1v1h-1zM1 1h2v1h-2zM7 1h2v1h-2zM13 1h2v1h-2zM3 2h2v1h-2zM7 2h2v1h-2zM11 2h2v1h-2zM5 3h1v1h-1zM7 3h2v1h-2zM10 3h1v1h-1zM7 4h2v1h-2zM0 5h16v1h-16zM0 6h16v1h-16zM7 7h2v1h-2zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM3 9h2v1h-2zM7 9h2v1h-2zM11 9h2v1h-2zM1 10h2v1h-2zM7 10h2v1h-2zM13 10h2v1h-2zM0 11h1v1h-1zM7 11h2v1h-2zM15 11h1v1h-1z"/><path fill="#ffffff" d="M1 0h2v1h-2zM6 0h1v1h-1zM9 0h1v1h-1zM13 0h2v1h-2zM0 1h1v1h-1zM3 1h2v1h-2zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h2v1h-2zM15 1h1v1h-1zM1 2h2v1h-2zM5 2h2v1h-2zM9 2h2v1h-2zM13 2h2v1h-2zM3 3h2v1h-2zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM0 4h7v1h-7zM9 4h7v1h-7zM0 7h7v1h-7zM9 7h7v1h-7zM3 8h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h2v1h-2zM1 9h2v1h-2zM5 9h2v1h-2zM9 9h2v1h-2zM13 9h2v1h-2zM0 10h1v1h-1zM3 10h2v1h-2zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h2v1h-2zM15 10h1v1h-1zM1 11h2v1h-2zM6 11h1v1h-1zM9 11h1v1h-1zM13 11h2v1h-2z"/><path fill="#012169" d="M3 0h3v1h-3zM10 0h3v1h-3zM5 1h1v1h-1zM10 1h1v1h-1zM0 2h1v1h-1zM15 2h1v1h-1zM0 3h3v1h-3zM13 3h3v1h-3zM0 8h3v1h-3zM13 8h3v1h-3zM0 9h1v1h-1zM15 9h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM3 11h3v1h-3zM10 11h3v1h-3z"/></svg><span class="oculto">English</span></a>
+      <a class="bandera" href="index_fr.html" hreflang="fr" lang="fr" title="Français"><svg viewBox="0 0 16 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0055a4" d="M0 0h5v1h-5zM0 1h5v1h-5zM0 2h5v1h-5zM0 3h5v1h-5zM0 4h5v1h-5zM0 5h5v1h-5zM0 6h5v1h-5zM0 7h5v1h-5zM0 8h5v1h-5zM0 9h5v1h-5zM0 10h5v1h-5zM0 11h5v1h-5z"/><path fill="#ffffff" d="M5 0h6v1h-6zM5 1h6v1h-6zM5 2h6v1h-6zM5 3h6v1h-6zM5 4h6v1h-6zM5 5h6v1h-6zM5 6h6v1h-6zM5 7h6v1h-6zM5 8h6v1h-6zM5 9h6v1h-6zM5 10h6v1h-6zM5 11h6v1h-6z"/><path fill="#ef4135" d="M11 0h5v1h-5zM11 1h5v1h-5zM11 2h5v1h-5zM11 3h5v1h-5zM11 4h5v1h-5zM11 5h5v1h-5zM11 6h5v1h-5zM11 7h5v1h-5zM11 8h5v1h-5zM11 9h5v1h-5zM11 10h5v1h-5zM11 11h5v1h-5z"/></svg><span class="oculto">Français</span></a>
+      <a class="bandera actual" href="index_de.html" hreflang="de" lang="de" title="Deutsch" aria-current="page"><svg viewBox="0 0 16 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="#000000" d="M0 0h16v1h-16zM0 1h16v1h-16zM0 2h16v1h-16zM0 3h16v1h-16z"/><path fill="#dd0000" d="M0 4h16v1h-16zM0 5h16v1h-16zM0 6h16v1h-16zM0 7h16v1h-16z"/><path fill="#ffce00" d="M0 8h16v1h-16zM0 9h16v1h-16zM0 10h16v1h-16zM0 11h16v1h-16z"/></svg><span class="oculto">Deutsch</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <h1><img src="img/logo.svg" alt="GEMUX CPC" width="436" height="110"></h1>
+        <p class="lema">Emulator für Amstrad CPC 464 · 664 · 6128</p>
+        <p>Ein einfacher Emulator, der auf schnelle Bedienung ausgelegt ist. Die Oberfläche ist aufgeräumt und ohne Ablenkungen und bietet trotzdem Funktionen, die über die reine Emulation hinausgehen. Kostenlos (Freeware), für Windows und Linux.</p>
+        <div class="botones">
+          <a class="boton principal" href="#descargas">▼ Herunterladen</a>
+          <a class="boton" href="#capturas">Screenshots ansehen</a>
+          <a class="boton" href="manual.html">Handbuch</a>
+        </div>
+      </div>
+      <!-- Portada: img/capturas/menu1.png … menu4.png. Se ve una y cambia cada 30 segundos (ver MENUS en el script). -->
+      <figure class="destacada">
+        <div class="pantalla-menu" id="destacada"></div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="franja"></div>
+
+  <!-- ================= CARACTERÍSTICAS ================= -->
+  <section id="caracteristicas">
+    <div class="envoltura">
+      <p class="orden">LIST</p>
+      <h2>Funktionen</h2>
+      <p class="intro">Alles, was du brauchst, um eine Diskette, eine Kassette oder ein Modul zu laden und loszuspielen oder zu programmieren.</p>
+      <div class="rejilla">
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#c9c9cf" d="M3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1z"/><path fill="#050507" d="M2 3h13v1h-13zM2 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM14 5h1v1h-1zM2 6h1v1h-1zM14 6h1v1h-1zM2 7h1v1h-1zM14 7h1v1h-1zM2 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM14 11h1v1h-1zM2 12h13v1h-13z"/><path fill="#5a5a62" d="M3 4h11v1h-11zM3 5h11v1h-11zM6 6h1v1h-1zM10 6h1v1h-1zM3 7h2v1h-2zM6 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM10 8h1v1h-1zM12 8h1v1h-1zM4 9h3v1h-3zM8 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM3 11h11v1h-11z"/><path fill="#ffff00" d="M3 6h3v1h-3zM7 6h3v1h-3zM11 6h3v1h-3zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM4 8h1v1h-1zM7 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM3 10h3v1h-3zM7 10h3v1h-3zM11 10h3v1h-3z"/></svg></div>
+          <h3>Z80</h3>
+          <p>Mikrosekundengenau emuliert. Dokumentierte und undokumentierte Befehle, mit dem Timing des CPC und den Interrupts des Gate Array. Besteht die ZEXALL-Tests.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#050507" d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h14v1h-14zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h14v1h-14zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z"/><path fill="#000080" d="M2 2h3v1h-3zM2 3h3v1h-3zM2 4h3v1h-3z"/><path fill="#2a6cf0" d="M5 2h3v1h-3zM5 3h3v1h-3zM5 4h3v1h-3z"/><path fill="#00e0e0" d="M8 2h3v1h-3zM8 3h3v1h-3zM8 4h3v1h-3z"/><path fill="#f0f0f2" d="M11 2h3v1h-3zM11 3h3v1h-3zM11 4h3v1h-3z"/><path fill="#e8262b" d="M2 6h3v1h-3zM2 7h3v1h-3zM2 8h3v1h-3z"/><path fill="#ff4fd8" d="M5 6h4v1h-4zM5 7h4v1h-4zM5 8h4v1h-4z"/><path fill="#ffff00" d="M9 6h3v1h-3zM9 7h3v1h-3zM9 8h3v1h-3z"/><path fill="#1fc548" d="M12 6h2v1h-2zM12 7h2v1h-2zM12 8h2v1h-2zM9 10h3v1h-3zM9 11h3v1h-3zM9 12h3v1h-3z"/><path fill="#8a1418" d="M2 10h3v1h-3zM2 11h3v1h-3zM2 12h3v1h-3z"/><path fill="#ff9a1f" d="M5 10h4v1h-4zM5 11h4v1h-4zM5 12h4v1h-4z"/><path fill="#0e7a2a" d="M12 10h2v1h-2zM12 11h2v1h-2zM12 12h2v1h-2z"/></svg></div>
+          <h3>Video</h3>
+          <p>CRTC 0 und Gate Array mikrosekundengenau emuliert: Rupturen, Raster und Moduswechsel mitten in der Zeile, mit den 27 Farben des CPC und einstellbarem Bildausschnitt.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#c9c9cf" d="M4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1z"/><path fill="#a3a3ab" d="M3 2h1v1h-1z"/><path fill="#5a5a62" d="M4 2h9v1h-9zM3 3h3v1h-3zM10 3h3v1h-3zM3 4h3v1h-3zM10 4h3v1h-3zM3 5h10v1h-10z"/><path fill="#f0f0f2" d="M6 3h1v1h-1z"/><path fill="#8fb8ff" d="M7 3h3v1h-3zM6 4h4v1h-4z"/><path fill="#1fc548" d="M1 8h14v1h-14zM1 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM14 11h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1z"/><path fill="#050507" d="M2 9h3v1h-3zM6 9h3v1h-3zM10 9h3v1h-3zM2 10h3v1h-3zM6 10h3v1h-3zM10 10h3v1h-3zM2 11h3v1h-3zM6 11h3v1h-3zM10 11h3v1h-3z"/><path fill="#0e7a2a" d="M13 9h1v1h-1zM13 10h1v1h-1zM13 11h1v1h-1zM1 12h14v1h-14z"/><path fill="#ff9a1f" d="M2 13h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1z"/></svg></div>
+          <h3>ROMs und Speicher</h3>
+          <p>Unterstützung für zusätzliche ROMs und RAM-Erweiterungen. Wähle zwischen ParaDOS und AMSDOS als Disketten-ROM.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M7 1h1v1h-1zM6 2h2v1h-2zM5 3h1v1h-1zM7 3h1v1h-1zM1 4h5v1h-5zM7 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM1 10h5v1h-5zM7 10h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM6 12h2v1h-2zM7 13h1v1h-1z"/><path fill="#e8262b" d="M13 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM15 5h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM15 8h1v1h-1zM15 9h1v1h-1zM14 10h1v1h-1zM14 11h1v1h-1zM13 12h1v1h-1z"/><path fill="#5a5a62" d="M6 3h1v1h-1zM6 4h1v1h-1zM2 5h3v1h-3zM6 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM2 9h3v1h-3zM6 9h1v1h-1zM6 10h1v1h-1zM6 11h1v1h-1z"/><path fill="#ff9a1f" d="M10 3h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM11 9h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1z"/><path fill="#050507" d="M3 6h1v1h-1zM3 7h1v1h-1zM3 8h1v1h-1z"/></svg></div>
+          <h3>Sound</h3>
+          <p>AY-3-8912-Chip mit seinen drei Kanälen, Rauschen und Hüllkurven. Erlebe die Hardware von damals neu – mit den mechanischen Geräuschen von Kassetten- und Diskettenlaufwerk.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM11 6h4v1h-4zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h14v1h-14zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h14v1h-14zM4 14h8v1h-8z"/><path fill="#2a6cf0" d="M2 2h4v1h-4zM12 11h1v1h-1z"/><path fill="#2a2a30" d="M6 2h1v1h-1zM10 2h1v1h-1zM2 3h12v1h-12zM6 4h1v1h-1zM10 4h1v1h-1zM2 5h12v1h-12zM6 6h1v1h-1zM10 6h1v1h-1zM2 7h12v1h-12zM6 8h1v1h-1zM10 8h1v1h-1zM2 9h12v1h-12z"/><path fill="#39ff6a" d="M7 2h3v1h-3zM7 4h3v1h-3zM7 6h3v1h-3zM7 8h3v1h-3z"/><path fill="#7a7a82" d="M11 2h3v1h-3zM11 8h3v1h-3z"/><path fill="#ffff00" d="M2 4h4v1h-4z"/><path fill="#f0f0f2" d="M11 4h3v1h-3z"/><path fill="#e8262b" d="M2 6h4v1h-4zM10 11h1v1h-1z"/><path fill="#1fc548" d="M2 8h4v1h-4zM11 11h1v1h-1z"/><path fill="#5a5a62" d="M2 11h8v1h-8zM13 11h1v1h-1zM6 13h4v1h-4z"/></svg></div>
+          <h3>Monitor</h3>
+          <p>Farbmonitor, Grünmonitor oder Graustufen. Scanlines mit einstellbarer Helligkeit der dunklen Zeile. Fenster- oder Vollbildmodus. Screenshots.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M1 1h14v1h-14zM1 2h1v1h-1zM14 2h1v1h-1zM1 3h14v1h-14zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h1v1h-1zM14 14h1v1h-1zM1 15h14v1h-14z"/><path fill="#8fb8ff" d="M2 2h8v1h-8zM13 2h1v1h-1z"/><path fill="#e8262b" d="M10 2h1v1h-1z"/><path fill="#1fc548" d="M11 2h1v1h-1z"/><path fill="#2a6cf0" d="M12 2h1v1h-1z"/><path fill="#000080" d="M2 4h12v1h-12zM2 5h1v1h-1zM4 5h1v1h-1zM10 5h4v1h-4zM2 6h12v1h-12zM2 10h12v1h-12zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h3v1h-3zM2 12h12v1h-12zM2 13h1v1h-1zM4 13h1v1h-1zM9 13h5v1h-5zM2 14h12v1h-12z"/><path fill="#f0f0f2" d="M3 5h1v1h-1zM5 5h5v1h-5zM3 11h1v1h-1zM5 11h6v1h-6zM3 13h1v1h-1zM5 13h4v1h-4z"/><path fill="#ffff00" d="M2 7h1v1h-1zM4 7h10v1h-10zM2 8h2v1h-2zM5 8h1v1h-1zM12 8h2v1h-2zM2 9h1v1h-1zM4 9h10v1h-10z"/><path fill="#050507" d="M3 7h1v1h-1zM4 8h1v1h-1zM6 8h6v1h-6zM3 9h1v1h-1z"/></svg></div>
+          <h3>OSD und Menüs</h3>
+          <p>Schnelle Oberfläche, bedienbar mit Tastatur und Maus. Zwei Menüstile, Themes und vier Sprachen.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#5a5a62" d="M3 0h10v1h-10zM2 1h1v1h-1zM13 1h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM2 15h11v1h-11z"/><path fill="#050507" d="M3 1h1v1h-1zM5 1h6v1h-6zM12 1h1v1h-1zM3 2h4v1h-4zM9 2h4v1h-4zM3 3h4v1h-4zM9 3h4v1h-4zM3 4h4v1h-4zM9 4h4v1h-4zM3 5h10v1h-10zM3 6h4v1h-4zM9 6h4v1h-4zM3 7h3v1h-3zM10 7h3v1h-3zM3 8h3v1h-3zM10 8h3v1h-3zM3 9h4v1h-4zM9 9h4v1h-4zM3 10h10v1h-10zM4 14h2v1h-2z"/><path fill="#a3a3ab" d="M4 1h1v1h-1zM11 1h1v1h-1z"/><path fill="#c9c9cf" d="M7 2h2v1h-2zM7 3h2v1h-2zM7 4h2v1h-2zM3 14h1v1h-1zM6 14h7v1h-7z"/><path fill="#f0f0f2" d="M7 6h2v1h-2zM6 7h1v1h-1zM9 7h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM7 9h2v1h-2zM11 11h1v1h-1zM3 12h10v1h-10zM3 13h1v1h-1zM9 13h4v1h-4z"/><path fill="#ff9a1f" d="M7 7h2v1h-2zM7 8h2v1h-2z"/><path fill="#e8262b" d="M3 11h8v1h-8zM12 11h1v1h-1z"/><path fill="#2a6cf0" d="M4 13h5v1h-5z"/></svg></div>
+          <h3>Diskette</h3>
+          <p>µPD765-Controller mit DSK- und EDSK-Images, auch in ZIP-Dateien. Erstelle neue Disketten, wechsle die Seite mit einer Taste und starte die Diskette auf Wunsch automatisch beim Einlegen, ohne etwas zu tippen.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#050507" d="M1 2h14v1h-14zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h6v1h-6zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h6v1h-6zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM6 12h4v1h-4zM14 12h1v1h-1zM1 13h14v1h-14z"/><path fill="#5a5a62" d="M2 3h12v1h-12zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h12v1h-12zM2 12h3v1h-3zM11 12h3v1h-3z"/><path fill="#ff9a1f" d="M3 4h10v1h-10zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h10v1h-10z"/><path fill="#f0f0f2" d="M4 5h8v1h-8zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM4 9h8v1h-8z"/><path fill="#a3a3ab" d="M5 12h1v1h-1zM10 12h1v1h-1z"/></svg></div>
+          <h3>Kassette</h3>
+          <p>Emulierter Kassettenrekorder, damit du in Ruhe dein Pausenbrot essen kannst, während die himmlische Lademusik der Spiele läuft. Option, die Kassette beim Einlegen zu starten, ohne etwas zu tippen.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#050507" d="M3 1h10v1h-10zM3 2h1v1h-1zM12 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM10 11h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h2v1h-2zM4 13h8v1h-8z"/><path fill="#5a5a62" d="M4 2h8v1h-8zM4 3h1v1h-1zM11 3h1v1h-1zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h8v1h-8zM4 9h8v1h-8zM5 10h6v1h-6z"/><path fill="#ffff00" d="M5 3h6v1h-6zM5 4h1v1h-1zM10 4h1v1h-1zM5 5h6v1h-6zM5 6h1v1h-1zM10 6h1v1h-1zM5 7h6v1h-6z"/><path fill="#e8262b" d="M6 4h4v1h-4z"/><path fill="#2a6cf0" d="M6 6h4v1h-4z"/><path fill="#ff9a1f" d="M5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1z"/></svg></div>
+          <h3>Module</h3>
+          <p>Starte deine Lieblingsspiele sofort mit Dandanator-Modulen, die du über das Menü oder per Ziehen ins Fenster anschließt.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#050507" d="M3 1h8v1h-8zM3 2h1v1h-1zM11 2h1v1h-1zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h10v1h-10z"/><path fill="#5a5a62" d="M4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h2v1h-2zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM4 5h8v1h-8zM4 6h8v1h-8zM4 7h1v1h-1zM11 7h1v1h-1zM4 8h1v1h-1zM11 8h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM4 12h8v1h-8z"/><path fill="#b86a0c" d="M5 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1z"/><path fill="#ff9a1f" d="M5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1z"/><path fill="#f0f0f2" d="M5 7h6v1h-6zM5 8h1v1h-1zM10 8h1v1h-1zM5 9h6v1h-6zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h6v1h-6z"/><path fill="#1fc548" d="M6 8h4v1h-4z"/><path fill="#2a6cf0" d="M6 10h4v1h-4z"/></svg></div>
+          <h3>M4-Board</h3>
+          <p>Ein Ordner auf dem PC dient als SD-Karte: Der CPC sieht und lädt die Dateien direkt. Mit Karten-Explorer und den Netzwerkfunktionen.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#050507" d="M5 2h5v1h-5zM4 3h1v1h-1zM10 3h1v1h-1zM1 4h14v1h-14zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM6 6h4v1h-4zM14 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM6 11h4v1h-4zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h14v1h-14z"/><path fill="#a3a3ab" d="M5 3h5v1h-5zM2 8h3v1h-3zM11 8h3v1h-3zM2 9h3v1h-3zM11 9h3v1h-3z"/><path fill="#5a5a62" d="M2 5h10v1h-10zM13 5h1v1h-1zM2 6h4v1h-4zM10 6h4v1h-4zM2 7h3v1h-3zM11 7h3v1h-3zM2 10h3v1h-3zM11 10h3v1h-3zM2 11h4v1h-4zM10 11h4v1h-4zM2 12h12v1h-12z"/><path fill="#ffff00" d="M12 5h1v1h-1z"/><path fill="#2a6cf0" d="M6 7h4v1h-4zM6 8h1v1h-1zM9 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM6 10h4v1h-4z"/><path fill="#f0f0f2" d="M7 8h1v1h-1z"/><path fill="#8fb8ff" d="M8 8h1v1h-1zM7 9h2v1h-2z"/></svg></div>
+          <h3>Snapshots</h3>
+          <p>Speichere den Zustand der Maschine, um später weiterzumachen. Stelle einen früheren Zustand wieder her, indem du einfach die Datei ins Fenster ziehst.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#8a1418" d="M2 1h4v1h-4zM10 1h4v1h-4zM1 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h1v1h-1zM0 3h1v1h-1zM7 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM15 6h1v1h-1zM0 7h1v1h-1zM15 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM7 14h2v1h-2z"/><path fill="#e8262b" d="M2 2h4v1h-4zM10 2h4v1h-4zM1 3h2v1h-2zM5 3h2v1h-2zM9 3h6v1h-6zM1 4h1v1h-1zM3 4h12v1h-12zM1 5h3v1h-3zM6 5h4v1h-4zM12 5h3v1h-3zM1 6h2v1h-2zM4 6h2v1h-2zM7 6h2v1h-2zM10 6h2v1h-2zM13 6h2v1h-2zM1 7h2v1h-2zM4 7h3v1h-3zM9 7h3v1h-3zM13 7h2v1h-2zM2 8h1v1h-1zM4 8h2v1h-2zM7 8h2v1h-2zM10 8h2v1h-2zM13 8h1v1h-1zM3 9h1v1h-1zM6 9h4v1h-4zM12 9h1v1h-1zM4 10h8v1h-8zM5 11h6v1h-6zM6 12h4v1h-4zM7 13h2v1h-2z"/><path fill="#f0f0f2" d="M3 3h2v1h-2zM2 4h1v1h-1zM4 5h2v1h-2zM10 5h2v1h-2zM3 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM7 7h2v1h-2zM12 7h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM4 9h2v1h-2zM10 9h2v1h-2z"/></svg></div>
+          <h3>Pokes</h3>
+          <p>Gib jederzeit Pokes ein, um dir etwas Hilfe zu holen und endlich die Spiele zu schaffen, an denen du immer gescheitert bist.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M1 1h13v1h-13zM1 2h1v1h-1zM13 2h2v1h-2zM1 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h1v1h-1zM14 14h1v1h-1zM1 15h14v1h-14z"/><path fill="#000080" d="M2 2h11v1h-11zM2 3h1v1h-1zM5 3h1v1h-1zM10 3h4v1h-4zM2 4h12v1h-12zM2 5h1v1h-1zM5 5h1v1h-1zM12 5h2v1h-2zM2 6h12v1h-12zM2 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM12 7h2v1h-2zM2 8h7v1h-7zM10 8h4v1h-4zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h3v1h-3zM2 10h7v1h-7zM12 10h2v1h-2zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h2v1h-2zM13 11h1v1h-1zM2 12h7v1h-7zM12 12h2v1h-2zM2 13h1v1h-1zM4 13h5v1h-5zM11 13h3v1h-3zM2 14h7v1h-7zM10 14h4v1h-4z"/><path fill="#f0f0f2" d="M3 3h2v1h-2zM3 5h2v1h-2zM3 7h2v1h-2zM3 9h2v1h-2zM3 11h2v1h-2z"/><path fill="#ffff00" d="M6 3h4v1h-4zM6 5h6v1h-6zM6 7h2v1h-2zM9 7h3v1h-3zM6 9h2v1h-2zM6 11h1v1h-1zM3 13h1v1h-1z"/><path fill="#1fc548" d="M9 8h1v1h-1zM9 9h2v1h-2zM9 10h3v1h-3zM9 11h4v1h-4zM9 12h3v1h-3zM9 13h2v1h-2zM9 14h1v1h-1z"/></svg></div>
+          <h3>BASIC-Programme</h3>
+          <p>Lade und speichere BASIC-Programme direkt im Dateisystem des PCs und teste sie in einer Sekunde.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M6 1h4v1h-4zM6 2h1v1h-1zM9 2h2v1h-2zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM6 6h5v1h-5zM1 12h2v1h-2zM13 12h2v1h-2zM1 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z"/><path fill="#f0f0f2" d="M7 2h2v1h-2zM7 3h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM7 5h3v1h-3z"/><path fill="#e8262b" d="M8 4h1v1h-1z"/><path fill="#1fc548" d="M7 7h2v1h-2zM7 8h2v1h-2zM5 9h6v1h-6zM6 10h4v1h-4zM7 11h2v1h-2z"/><path fill="#5a5a62" d="M2 13h1v1h-1zM13 13h1v1h-1z"/></svg></div>
+          <h3>Drag &amp; Drop</h3>
+          <p>Zieh eine Diskette, eine Kassette, ein Modul oder einen Snapshot ins Fenster, auch in einer ZIP-Datei, und alles landet am richtigen Platz. Text, den du hineinziehst oder einfügst, wird im CPC eingetippt.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M6 1h4v1h-4zM6 2h1v1h-1zM9 2h1v1h-1zM4 3h8v1h-8z"/><path fill="#b86a0c" d="M2 2h4v1h-4zM10 2h4v1h-4zM2 3h2v1h-2zM12 3h2v1h-2zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM2 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM13 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM13 12h1v1h-1zM2 13h12v1h-12z"/><path fill="#c9c9cf" d="M7 2h2v1h-2z"/><path fill="#f0f0f2" d="M3 4h10v1h-10zM3 5h1v1h-1zM10 5h3v1h-3zM3 6h10v1h-10zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h10v1h-10zM3 9h1v1h-1zM8 9h5v1h-5zM3 10h10v1h-10zM3 11h1v1h-1zM11 11h2v1h-2zM3 12h10v1h-10z"/><path fill="#050507" d="M4 5h6v1h-6zM4 7h8v1h-8zM4 9h4v1h-4zM4 11h7v1h-7z"/></svg></div>
+          <h3>Kopieren und Einfügen</h3>
+          <p>Füge Text aus der Zwischenablage ein oder zieh ihn ins Fenster (unter Linux), und übernimm die Zeichen vom Bildschirm des CPC.</p>
+        </article>
+
+        <article class="carac">
+          <div class="icono"><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M4 1h1v1h-1zM11 1h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM2 5h1v1h-1zM13 5h1v1h-1zM0 8h3v1h-3zM13 8h3v1h-3zM0 11h3v1h-3zM13 11h3v1h-3zM2 14h1v1h-1zM13 14h1v1h-1z"/><path fill="#5a5a62" d="M6 3h4v1h-4zM5 4h1v1h-1zM7 4h2v1h-2zM10 4h1v1h-1zM5 5h6v1h-6z"/><path fill="#f0f0f2" d="M6 4h1v1h-1zM9 4h1v1h-1z"/><path fill="#050507" d="M3 6h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM7 8h2v1h-2zM4 9h1v1h-1zM7 9h2v1h-2zM11 9h1v1h-1zM7 10h2v1h-2zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM7 12h2v1h-2zM7 13h2v1h-2zM6 14h4v1h-4z"/><path fill="#e8262b" d="M4 6h3v1h-3zM9 6h3v1h-3zM3 7h2v1h-2zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h2v1h-2zM3 8h4v1h-4zM9 8h4v1h-4zM3 9h1v1h-1zM5 9h2v1h-2zM9 9h2v1h-2zM12 9h1v1h-1zM3 10h4v1h-4zM9 10h4v1h-4zM3 11h2v1h-2zM6 11h1v1h-1zM9 11h1v1h-1zM11 11h2v1h-2zM3 12h4v1h-4zM9 12h4v1h-4zM4 13h3v1h-3zM9 13h3v1h-3z"/></svg></div>
+          <h3>Debugger</h3>
+          <p>Debugging pro Befehl oder pro Mikrosekunde. Analysiere den Zustand von CPU, Gate Array, CRTC und Speicher. Breakpoints und Variablenüberwachung.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODELOS ================= -->
+  <!-- Fotos: img/modelos/CPC464_teclado.png, CPC664_teclado.png y CPC6128_teclado.png (se ven enteras, sin recortar).
+       Si usas fotos de Wikimedia Commons, pon el autor y la licencia en la línea "credito". -->
+  <section id="modelos" class="alterna">
+    <div class="envoltura">
+      <p class="orden">CAT</p>
+      <h2>Emulierte Modelle</h2>
+      <p class="intro">Die drei Modelle der CPC-Reihe, jedes mit seinen ROMs und seiner Speicherkonfiguration. Enthalten sind die englische, spanische, französische und dänische Version.</p>
+      <div class="modelos">
+        <article class="modelo">
+          <div class="foto"><img src="img/modelos/CPC464_teclado.png" alt="Amstrad CPC 464" onerror="sinFoto(this)"></div>
+          <div class="datos">
+            <h3>CPC 464</h3>
+            <ul><li>64 KB RAM</li><li>Eingebauter Kassettenrekorder</li><li>BASIC 1.0</li></ul>
+            <p class="credito"><!-- CAMBIAR: Foto: Autor, CC BY-SA 4.0, Wikimedia Commons --></p>
+          </div>
+        </article>
+        <article class="modelo">
+          <div class="foto"><img src="img/modelos/CPC664_teclado.png" alt="Amstrad CPC 664" onerror="sinFoto(this)"></div>
+          <div class="datos">
+            <h3>CPC 664</h3>
+            <ul><li>64 KB RAM</li><li>Eingebautes 3"-Diskettenlaufwerk</li><li>BASIC 1.1</li></ul>
+            <p class="credito"></p>
+          </div>
+        </article>
+        <article class="modelo">
+          <div class="foto"><img src="img/modelos/CPC6128_teclado.png" alt="Amstrad CPC 6128" onerror="sinFoto(this)"></div>
+          <div class="datos">
+            <h3>CPC 6128</h3>
+            <ul><li>128 KB RAM</li><li>Eingebautes 3"-Diskettenlaufwerk</li><li>BASIC 1.1</li></ul>
+            <p class="credito"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CAPTURAS ================= -->
+  <!-- Capturas: img/capturas/1.png … 58.png (768×544). Se eligen al azar, sin repetir (ver TOTAL_CAPTURAS en el script). -->
+  <section id="capturas">
+    <div class="envoltura">
+      <p class="orden">RUN"DEMOS</p>
+      <h2>Screenshots</h2>
+      <p class="intro">Demos, Spiele und die Oberfläche des Emulators, darunter die anspruchsvollsten Demos für den CRTC 0.</p>
+      <div class="galeria" id="galeria"></div>
+    </div>
+  </section>
+
+  <!-- ================= DESCARGAS ================= -->
+  <!-- Nombres de los ficheros de la release.
+       "releases/latest/download/..." apunta siempre a la última versión publicada. -->
+  <section id="descargas" class="alterna">
+    <div class="envoltura">
+      <p class="orden">SAVE"GEMUX</p>
+      <h2>Downloads</h2>
+      <p class="intro">Version <b id="version">1.0.0</b>.</p>
+      <div class="descargas">
+        <div class="so">
+          <h3><span class="logo-so" style="--logo:url(https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/svgs/brands/windows.svg);--color:#00a4ef" aria-hidden="true"></span>Windows</h3>
+          <div class="variantes">
+            <a class="variante" href="https://github.com/gallegux/gemux-cpc/releases/latest/download/gemux-cpc-windows.zip">
+              <span><b>GEMUX CPC 1.0.0</b><small>Windows · 64 bits</small></span><span class="flecha">▼ ZIP</span></a>
+          </div>
+        </div>
+        <div class="so">
+          <h3><img class="logo-so-img" src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/linux/linux-original.svg" alt="" width="40" height="40">Linux</h3>
+          <div class="variantes">
+            <a class="variante" href="https://github.com/gallegux/gemux-cpc/releases/latest/download/gemux-cpc-linux.zip">
+              <span><b>GEMUX CPC 1.0.0</b><small>Linux · x86-64</small></span><span class="flecha">▼ ZIP</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= PRÓXIMAMENTE ================= -->
+  <section id="proximamente">
+    <div class="envoltura">
+      <p class="orden">GOTO 2027</p>
+      <h2>Demnächst</h2>
+      <p class="intro">Woran für die nächsten Versionen gearbeitet wird.</p>
+      <ul class="proximo">
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>Albireo Mouse</span></li>
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>Virtuelles FAT-Dateisystem für die M4, um SymbOS nutzen zu können</span></li>
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>CRTC 1</span></li>
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>Einstellungen für Helligkeit, Kontrast und Farbe des Monitors</span></li>
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>Monitorfilter</span></li>
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>Drucker</span></li>
+        <li><svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M3 1h10v1h-10zM4 2h1v1h-1zM11 2h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM7 6h2v1h-2zM7 7h2v1h-2zM6 8h1v1h-1zM9 8h1v1h-1zM5 9h1v1h-1zM10 9h1v1h-1zM4 10h1v1h-1zM11 10h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM3 12h10v1h-10z"/><path fill="#050507" d="M5 2h6v1h-6zM7 8h1v1h-1zM6 9h2v1h-2zM9 9h1v1h-1zM5 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffff00" d="M5 3h6v1h-6zM6 4h4v1h-4zM7 5h2v1h-2zM8 8h1v1h-1zM8 9h1v1h-1zM7 10h2v1h-2zM5 11h6v1h-6z"/></svg><span>Plus-Serie</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="franja"></div>
+
+<footer>
+  <div class="envoltura">
+    <div>
+      <img src="img/logo.svg" alt="GEMUX CPC" width="150" height="35" style="height:35px;width:auto">
+      <p class="contacto">Kontakt: <a href="mailto:gallegux+gemux@gmail.com">gallegux+gemux@gmail.com</a></p>
+      <p class="pie-texto">GEMUX CPC ist Freeware. © 2024-2027 · Amstrad und CPC sind Marken ihrer jeweiligen Inhaber. Windows-Logo: <a href="https://fontawesome.com/license/free">Font Awesome Free</a> (CC BY 4.0); Linux-Logo: <a href="https://devicon.dev">Devicon</a> (MIT); Logos der Netzwerke: <a href="https://simpleicons.org">Simple Icons</a>.</p>
+    </div>
+    <div class="compartir">
+      <svg class="px" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3a3ab" d="M11 1h2v1h-2zM10 2h1v1h-1zM13 2h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM6 5h2v1h-2zM2 6h2v1h-2zM5 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM2 9h2v1h-2zM5 9h2v1h-2zM6 10h2v1h-2zM8 11h2v1h-2zM11 11h2v1h-2zM10 12h1v1h-1zM13 12h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM11 14h2v1h-2z"/><path fill="#f0f0f2" d="M11 2h2v1h-2zM11 3h2v1h-2zM2 7h2v1h-2zM2 8h2v1h-2zM11 12h2v1h-2zM11 13h2v1h-2z"/></svg>
+      <span>Teilen auf</span>
+      <a class="red" id="c-x" href="#" target="_blank" rel="noopener" aria-label="Teilen auf X / Twitter" title="X / Twitter"><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/x.svg" alt="" width="20" height="20"></a>
+      <a class="red" id="c-fb" href="#" target="_blank" rel="noopener" aria-label="Teilen auf Facebook" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/facebook.svg" alt="" width="20" height="20"></a>
+      <a class="red" id="c-bs" href="#" target="_blank" rel="noopener" aria-label="Teilen auf Bluesky" title="Bluesky"><img src="https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/bluesky.svg" alt="" width="20" height="20"></a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="visor" aria-label="Vergrößerter Screenshot">
+  <img id="visor-img" alt="">
+  <p id="visor-txt"></p>
+</dialog>
+
+<script>
+  /* ---------- Capturas ----------
+     Ficheros img/capturas/1.png … TOTAL_CAPTURAS.png.
+     Galería: EN_GALERIA al azar; cada CAMBIO_MS se sustituye una al azar.
+     Nunca se ve la misma imagen dos veces a la vez. */
+  var TOTAL_CAPTURAS = 58, EN_GALERIA = 16, CAMBIO_MS = 10000;
+  function ruta(n){ return "img/capturas/" + n + ".png"; }
+
+  var reserva = [];
+  for (var n = 1; n <= TOTAL_CAPTURAS; n++) reserva.push(n);
+  for (var i = reserva.length - 1; i > 0; i--) {            // barajar (Fisher-Yates)
+    var j = Math.floor(Math.random() * (i + 1)), t = reserva[i]; reserva[i] = reserva[j]; reserva[j] = t;
+  }
+
+  /* Carga la siguiente imagen de la reserva que exista; las que fallan se descartan */
+  function siguienteCaptura(alCargar, sinMas){
+    if (!reserva.length) { sinMas(); return; }
+    var num = reserva.shift(), pre = new Image();
+    pre.onload = function(){ alCargar(num); };
+    pre.onerror = function(){ siguienteCaptura(alCargar, sinMas); };
+    pre.src = ruta(num);
+  }
+
+  /* Portada: menu1.png … menu4.png, una a la vez; cada MENU_MS cambia a otra distinta */
+  (function(){
+    var MENUS = 4, MENU_MS = 30000;
+    var caja = document.getElementById("destacada"), actual = 0;
+    function mostrar(){
+      var opciones = [];
+      for (var m = 1; m <= MENUS; m++) if (m !== actual) opciones.push(m);
+      var m2 = opciones[Math.floor(Math.random() * opciones.length)];
+      var pre = new Image();
+      pre.onload = function(){
+        caja.style.aspectRatio = pre.naturalWidth + " / " + pre.naturalHeight;   // el marco se adapta a la imagen
+        var nueva = document.createElement("img");
+        nueva.src = pre.src; nueva.alt = "Menüs von GEMUX CPC"; nueva.className = "oculta";
+        var vieja = caja.querySelector("img");
+        caja.appendChild(nueva);
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ nueva.classList.remove("oculta"); }); });
+        if (vieja) setTimeout(function(){ vieja.remove(); }, 900);
+        actual = m2;
+      };
+      pre.src = "img/capturas/menu" + m2 + ".png";
+    }
+    mostrar();
+    setInterval(function(){ if (!document.hidden) mostrar(); }, MENU_MS);
+  })();
+
+  /* Galería */
+  var casillas = [];
+  (function(){
+    var galeria = document.getElementById("galeria");
+    for (var k = 0; k < EN_GALERIA; k++) {
+      var fig = document.createElement("figure");
+      fig.className = "captura vacia";
+      galeria.appendChild(fig);
+      casillas.push({ fig: fig, num: 0 });
+    }
+    casillas.forEach(function(c){
+      siguienteCaptura(function(num){ ponerEnCasilla(c, num); },
+                       function(){ c.fig.textContent = "kein Screenshot"; });
+      c.fig.addEventListener("click", function(){
+        if (!c.num) return;
+        document.getElementById("visor-img").src = ruta(c.num);
+        document.getElementById("visor-txt").textContent = "Screenshot " + c.num;
+        document.getElementById("visor").showModal();
+      });
+    });
+  })();
+
+  function ponerEnCasilla(c, num){
+    var nueva = document.createElement("img");
+    nueva.src = ruta(num);
+    nueva.alt = "Screenshot von GEMUX CPC";
+    nueva.className = "oculta";
+    var vieja = c.fig.querySelector("img");
+    c.fig.classList.remove("vacia");
+    if (!vieja) c.fig.textContent = "";
+    c.fig.appendChild(nueva);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ nueva.classList.remove("oculta"); }); });
+    if (vieja) setTimeout(function(){ vieja.remove(); }, 900);
+    if (c.num) reserva.push(c.num);          // la que sale vuelve al final de la reserva
+    c.num = num;
+  }
+
+  /* Cada CAMBIO_MS cambia una casilla al azar (nunca la misma dos veces seguidas) */
+  var ultima = -1;
+  setInterval(function(){
+    if (document.hidden || document.getElementById("visor").open) return;
+    var candidatas = casillas.filter(function(c, k){ return c.num && k !== ultima; });
+    if (!candidatas.length || !reserva.length) return;
+    var c = candidatas[Math.floor(Math.random() * candidatas.length)];
+    ultima = casillas.indexOf(c);
+    siguienteCaptura(function(num){ ponerEnCasilla(c, num); }, function(){});
+  }, CAMBIO_MS);
+
+  document.getElementById("visor").addEventListener("click", function(){ this.close(); });
+
+  /* Banderas: recuerda el idioma elegido para la próxima visita */
+  document.querySelectorAll(".bandera").forEach(function(a){
+    a.addEventListener("click", function(){ try { localStorage.setItem("gemux-idioma", a.getAttribute("hreflang")); } catch(e){} });
+  });
+
+  /* Enlaces para compartir la página actual */
+  (function(){
+    var url = encodeURIComponent("https://gallegux.github.io/gemux-cpc/");
+    var txt = encodeURIComponent("Endlich! GEMUX CPC v 1.0.0, Amstrad-CPC-Emulator für Windows und Linux");
+    document.getElementById("c-x").href  = "https://twitter.com/intent/tweet?text=" + txt + "&url=" + url;
+    document.getElementById("c-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+    document.getElementById("c-bs").href = "https://bsky.app/intent/compose?text=" + txt + "%20" + url;
+  })();
+</script>
+</body>
+</html>
